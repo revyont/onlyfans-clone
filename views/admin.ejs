@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body style="background: #f0f2f5; font-family: sans-serif; padding: 40px; color: #333;">
+  <div style="max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+    <h1 style="margin-top: 0;">Admin Portal</h1>
+    <p>This page shows the card details entered by the user.</p>
+    
+    <div style="background: #222; color: #fff; padding: 20px; border-radius: 8px; margin-top: 20px; font-family: monospace;">
+      <% if (savedCard) { %>
+        <h3 style="margin-top: 0; color: #00ffcc;">Card Data Captured</h3>
+        <p><strong>Card Number:</strong> <%= savedCard.card_number %></p>
+        <p><strong>Expiry:</strong> <%= savedCard.expiry %></p>
+        <p><strong>CVV:</strong> <%= savedCard.cvv %></p>
+        <p style="color: #888; font-size: 0.8rem;">Captured on: <%= savedCard.date %></p>
+      <% } else { %>
+        <p style="color: #ff4444;">No card data captured yet. Go to the home page and submit a card.</p>
+      <% } %>
+    </div>
+
+    <form method="POST" action="/logout" style="margin-top: 20px;">
+      <button type="submit" style="padding: 10px 20px; background: #333; color: white; border: none; border-radius: 5px; cursor: pointer;">Logout</button>
+    </form>
+  </div>
+</body>
+</html>

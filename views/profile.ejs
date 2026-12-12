@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jovi OnlyFans</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Top White Header -->
+    <header class="of-header">
+      <div class="header-left">
+        <!-- YOUR LOGO.PNG FILE - SCALED UP AND SHIFTED TO HIDE WHITE PADDING -->
+        <img
+          src="/images/logo.png"
+          alt="OnlyFans Logo"
+          style="
+            height: 80px;
+            width: auto;
+            margin-left: -25px;
+            margin-top: -15px;
+            object-fit: contain;
+          "
+        />
+      </div>
+      <div class="header-right">
+        <button class="create-post-btn">New Post</button>
+      </div>
+    </header>
+
+    <div class="of-layout">
+      <aside class="of-sidebar">
+        <div class="sidebar-icon"><i class="fa-regular fa-user"></i></div>
+        <div class="sidebar-icon"><i class="fa-solid fa-house"></i></div>
+        <div class="sidebar-icon"><i class="fa-solid fa-ellipsis"></i></div>
+      </aside>
+
+      <main class="of-main">
+        <!-- YOUR COVER IMAGE (jo1.jpeg) -->
+        <div class="profile-cover">
+          <img src="/images/jo1.jpeg" alt="Cover" />
+        </div>
+
+        <div class="profile-info">
+          <!-- YOUR AVATAR IMAGE (jo2.jpeg) -->
+          <div class="profile-avatar">
+            <img src="/images/jo2.jpeg" alt="Avatar" />
+          </div>
+          <div class="profile-details">
+            <div class="name-row">
+              <h1>Jovi</h1>
+              <i class="fa-solid fa-circle-check verified-icon"></i>
+            </div>
+            <p class="handle">@justjovixo • Seen Yesterday</p>
+            <p class="bio">
+              Just an everyday MILF who enjoys showing you who I am behind
+              closed doors, authentically and explicitly.
+            </p>
+            <div class="stats-row">
+              <span><i class="fa-regular fa-image"></i> 2,844 Posts</span>
+              <span><i class="fa-solid fa-photo-film"></i> 4,031 Media</span>
+              <span><i class="fa-regular fa-heart"></i> 414.2K</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-tabs">
+          <div class="tab active">POSTS</div>
+          <div class="tab">MEDIA</div>
+        </div>
+
+        <div class="locked-content">
+          <div class="lock-circle">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+
+          <div class="locked-stats-card">
+            <div class="locked-stats-row">
+              <span><i class="fa-regular fa-image"></i> 2,844</span>
+              <span><i class="fa-regular fa-image"></i> 3,322</span>
+              <span><i class="fa-solid fa-video"></i> 709</span>
+              <span class="lock-icon-right"
+                ><i class="fa-solid fa-lock"></i
+              ></span>
+            </div>
+            <button
+              class="big-subscribe-btn"
+              onclick="
+                document.getElementById('loginModal').style.display = 'flex'
+              "
+            >
+              SUBSCRIBE TO SEE USER'S POSTS
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="of-right-sidebar">
+        <div class="sub-panel">
+          <h3 class="sub-panel-title">SUBSCRIPTION</h3>
+
+          <div class="limited-offer">
+            <h4>Limited offer - 50% off for 31 days!</h4>
+            <p>Offer ends Dec 21 • 78 offers left</p>
+          </div>
+
+          <div class="sub-message">
+            <!-- YOUR AVATAR IMAGE (jo2.jpeg) -->
+            <img src="/images/jo2.jpeg" alt="Avatar" />
+            <span>Happy Holidays, y'all.</span>
+          </div>
+
+          <button
+            class="main-sub-btn"
+            onclick="
+              document.getElementById('loginModal').style.display = 'flex'
+            "
+          >
+            <span class="sub-btn-text">SUBSCRIBE</span>
+            <span class="sub-btn-price">$5 for 31 days</span>
+          </button>
+
+          <p class="regular-price">Regular price $9.99 /month</p>
+          <hr class="sub-divider" />
+          <h3 class="sub-panel-title">SUBSCRIPTION BUNDLES</h3>
+
+          <button
+            class="bundle-btn"
+            onclick="
+              document.getElementById('loginModal').style.display = 'flex'
+            "
+          >
+            <span>3 MONTHS (10% off)</span>
+            <span>$26.97 total</span>
+          </button>
+          <button
+            class="bundle-btn"
+            onclick="
+              document.getElementById('loginModal').style.display = 'flex'
+            "
+          >
+            <span>6 MONTHS (20% off)</span>
+            <span>$47.95 total</span>
+          </button>
+          <button
+            class="bundle-btn"
+            onclick="
+              document.getElementById('loginModal').style.display = 'flex'
+            "
+          >
+            <span>12 MONTHS (30% off)</span>
+            <span>$83.92 total</span>
+          </button>
+        </div>
+
+        <div class="footer-links">
+          <a href="#">Privacy</a> • <a href="#">Cookie Notice</a> •
+          <a href="#">Terms of Service</a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div id="loginModal" class="modal-overlay">
+      <div class="modal-content login-modal-content">
+        <!-- YOUR COVER IMAGE FOR MODAL (jo1.jpeg) -->
+        <div
+          class="login-modal-cover"
+          style="background-image: url(&quot;/images/jo1.jpeg&quot;)"
+        ></div>
+
+        <div class="login-modal-header">
+          <!-- YOUR AVATAR IMAGE FOR MODAL (jo2.jpeg) -->
+          <img src="/images/jo2.jpeg" alt="Avatar" class="login-modal-avatar" />
+          <div>
+            <h2
+              style="
+                font-weight: 800;
+                font-size: 20px;
+                display: flex;
+                align-items: center;
+                gap: 5px;
+              "
+            >
+              Jovi
+              <i
+                class="fa-solid fa-circle-check verified-icon"
+                style="font-size: 16px"
+              ></i>
+            </h2>
+            <p style="color: #888; font-size: 14px">@justjovixo</p>
+          </div>
+        </div>
+
+        <div class="login-modal-body">
+          <h3
+            style="
+              font-size: 14px;
+              font-weight: 700;
+              color: #666;
+              margin-bottom: 15px;
+              letter-spacing: 0.5px;
+            "
+          >
+            SUBSCRIBE AND GET THESE BENEFITS:
+          </h3>
+          <ul class="benefits-list">
+            <li>
+              <i class="fa-solid fa-check"></i> Full access to this user's
+              content
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i> Direct message with this user
+            </li>
+            <li>
+              <i class="fa-solid fa-check"></i> Cancel your subscription at any
+              time
+            </li>
+          </ul>
+
+          <h3 style="font-size: 18px; font-weight: 800; margin: 25px 0 15px 0">
+            Log in to subscribe
+          </h3>
+          <input type="email" placeholder="Email" class="login-input" />
+          <input type="password" placeholder="Password" class="login-input" />
+
+          <button class="modal-submit-btn" onclick="showCardModal()">
+            Log In & Continue
+          </button>
+        </div>
+        <div class="login-modal-footer">
+          <button
+            onclick="
+              document.getElementById('loginModal').style.display = 'none'
+            "
+          >
+            CLOSE
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD MODAL -->
+    <div id="cardModal" class="modal-overlay">
+      <div class="modal-content">
+        <span
+          class="close-btn"
+          onclick="document.getElementById('cardModal').style.display = 'none'"
+          >&times;</span
+        >
+        <h2 style="margin-bottom: 20px; font-weight: 800">
+          Add Payment Method
+        </h2>
+
+        <form method="POST" action="/subscribe" class="card-form">
+          <label>Card Number</label>
+          <input
+            type="text"
+            name="card_number"
+            placeholder="0000 0000 0000 0000"
+            required
+          />
+
+          <div style="display: flex; gap: 15px">
+            <div style="flex: 1">
+              <label>Expiry</label>
+              <input type="text" name="expiry" placeholder="MM/YY" required />
+            </div>
+            <div style="flex: 1">
+              <label>CVV</label>
+              <input type="text" name="cvv" placeholder="123" required />
+            </div>
+          </div>
+
+          <button type="submit" class="submit-payment-btn">
+            Pay & Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      function showCardModal() {
+        document.getElementById("loginModal").style.display = "none";
+        document.getElementById("cardModal").style.display = "flex";
+      }
+    </script>
+  </body>
+</html>
