@@ -17,17 +17,43 @@ app.use(
 let savedCard = null;
 let visitorLogs = [];
 
-// Middleware to log every visitor
-app.use((req, res, next) => {
+// Middleware to log every visitor with IP and Location
+app.use(async (req, res, next) => {
   if (req.path === "/") {
     let ip = req.headers["x-forwarded-for"] || req.socket.remoteAddress;
     if (ip === "::1" || ip === "::ffff:127.0.0.1") ip = "Localhost (You)";
     if (ip.includes(",")) ip = ip.split(",")[0];
 
     const time = new Date().toLocaleString();
-    const device = req.headers["user-agent"] || "Unknown Device";
+    let device = req.headers["user-agent"] || "Unknown Device";
 
-    visitorLogs.unshift({ ip: ip, time: time, device: device });
+    // Clean up the User-Agent string for better display
+    if (device.includes("iPhone")) device = "iPhone (Safari/Mobile)";
+    else if (device.includes("Android")) device = "Android Phone";
+    else if (device.includes("Windows")) device = "Windows PC";
+    else if (device.includes("Macintosh")) device = "Mac";
+    else if (device.includes("Postman")) device = "Postman API";
+    else device = device.substring(0, 30) + "...";
+
+    let location = "Unknown Location";
+
+    // Fetch real location data if it's not localhost
+    if (ip !== "Localhost (You)") {
+      try {
+        const response = await fetch(`http://ip-api.com/json/${ip}`);
+        const data = await response.json();
+        if (data.status === "success") {
+          location = `${data.city}, ${data.regionName}, ${data.country}`;
+        }
+      } catch (err) {
+        console.log("IP Lookup failed:", err.message);
+      }
+    } else {
+      location = "Local Development";
+    }
+
+    // Add to logs
+    visitorLogs.unshift({ ip, time, location, device });
     if (visitorLogs.length > 50) visitorLogs.pop();
   }
   next();
