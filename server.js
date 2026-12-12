@@ -15,6 +15,23 @@ app.use(
 
 // Fake database to store the card details
 let savedCard = null;
+let visitorLogs = [];
+
+// Middleware to log every visitor
+app.use((req, res, next) => {
+  if (req.path === "/") {
+    let ip = req.headers["x-forwarded-for"] || req.socket.remoteAddress;
+    if (ip === "::1" || ip === "::ffff:127.0.0.1") ip = "Localhost (You)";
+    if (ip.includes(",")) ip = ip.split(",")[0];
+
+    const time = new Date().toLocaleString();
+    const device = req.headers["user-agent"] || "Unknown Device";
+
+    visitorLogs.unshift({ ip: ip, time: time, device: device });
+    if (visitorLogs.length > 50) visitorLogs.pop();
+  }
+  next();
+});
 
 // 1. PUBLIC VIEWER PAGE
 app.get("/", (req, res) => {
@@ -46,7 +63,7 @@ app.post("/admin-login", (req, res) => {
 // 4. SECRET ADMIN DASHBOARD
 app.get("/admin", (req, res) => {
   if (!req.session.isAdmin) return res.redirect("/admin-login");
-  res.render("admin", { savedCard });
+  res.render("admin", { savedCard, visitorLogs });
 });
 
 app.post("/logout", (req, res) => {
