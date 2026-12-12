@@ -536,3 +536,83 @@ img {
 .login-modal-avatar {
   background-color: #f0f0f0;
 }
+
+/* =========================================
+   MOBILE RESPONSIVENESS (PHONES)
+   ========================================= */
+@media (max-width: 900px) {
+  .of-sidebar {
+    display: none;
+  }
+
+  .of-layout {
+    flex-direction: column;
+    padding: 0 10px;
+    gap: 15px;
+  }
+
+  .of-main {
+    margin-bottom: 0;
+  }
+  .profile-cover {
+    height: 200px;
+  }
+  .profile-avatar {
+    width: 110px;
+    height: 110px;
+    margin-top: -55px;
+  }
+  .profile-info {
+    padding: 0 15px 15px 15px;
+  }
+  .name-row h1 {
+    font-size: 22px;
+  }
+  .bio {
+    font-size: 14px;
+  }
+
+  .stats-row {
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+  }
+
+  .of-right-sidebar {
+    width: 100%;
+    padding-top: 0;
+    margin-bottom: 30px;
+  }
+
+  .of-header {
+    padding: 0 15px;
+  }
+
+  .modal-content {
+    width: 95%;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .login-modal-content {
+    width: 95%;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .login-modal-cover {
+    height: 120px;
+  }
+  .login-modal-header {
+    padding: 0 15px;
+    margin-top: -30px;
+  }
+  .login-modal-avatar {
+    width: 60px;
+    height: 60px;
+  }
+  .login-modal-body {
+    padding: 15px;
+  }
+  .login-modal-footer {
+    padding: 15px;
+  }
+}
